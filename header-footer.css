@@ -1,0 +1,193 @@
+* {
+    box-sizing: border-box;
+}
+
+/* variables des couleurs */
+:root{
+    --couleur-principale-fond : #ede8df;
+    --couleur-noir-fond-text : #2b2b2b;
+    --couleur-border-boite : #cfc8bb;
+    --couleur-brillant : #876b41;
+    --couleur-principale-claire : #e3dccf;
+}
+
+body{
+    background-color: var(--couleur-principale-fond);
+    margin: 0;
+    color: var(--couleur-noir-fond-text);
+}
+/* partie entete */
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    border-bottom: var(--couleur-border-boite) 2px solid;
+    padding: 0.5rem 2rem;
+    background-color: var(--couleur-principale-fond);
+    position:sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo img{
+    max-width: 90px;
+}
+.navigation{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+.lien{
+    text-decoration: none;
+    color: var(--couleur-noir-fond-text);
+    display: inline-block;
+    margin: 15px;
+    padding: 10px 0px;
+    border: #cfc8bb00 solid 1px;
+}
+.lien:hover{
+    border-bottom: var(--couleur-brillant) solid 1px;
+}
+.contact-header p{
+    border: var(--couleur-border-boite) 2px solid;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.contact-header p:hover{
+    border: var(--couleur-brillant) solid 2px;
+    font-weight: 900;
+}
+.icone_menu_hamburger{
+    display: none;
+    cursor:pointer;
+}
+.menu_hamburger{
+    position: fixed;
+    z-index: 200;
+    inset: 100px 0 0 50%;
+    background: linear-gradient(180deg,var(--couleur-noir-fond-text), #cfc8bbf3) ;
+    color: var(--couleur-principale-fond);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    height: 0px;
+    transition: height 500ms cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.menu_hamburger.active{
+    height: 100vh;
+}
+
+.menu_hamburger .lien{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--couleur-principale-fond);
+}
+.menu_hamburger .lien:hover{
+    border-bottom: var(--couleur-brillant) solid 1px;
+    font-weight: 900;
+}
+
+@media (max-width:900px){
+    .navigation{
+        display: none;
+    }
+    .icone_menu_hamburger{
+        display: block;
+    }
+    .menu_hamburger{
+        display: flex;
+    }
+}
+
+/* titre de section */
+.titre_section{
+    color: var(--couleur-brillant);
+}
+
+/* parrie qui englobent tous ce qui doit se trouver dans le pied de page */
+
+footer{
+    background-color: var(--couleur-noir-fond-text);
+    border: var(--couleur-noir-fond-text) solid 2px;
+    color: var(--couleur-principale-fond);
+}   
+.footer_parti1{
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 5rem 3rem;
+}
+.footer_bloc{
+    width: 300px;
+}
+.footer_bloc img{
+    width: 100px;
+}
+.footer_bloc a{
+    color: var(--couleur-principale-fond);
+    text-decoration: none;
+}
+.footer_bloc a:hover{
+    color: var(--couleur-brillant) ;
+}
+.footer_bloc h3{
+    margin: 0;
+}
+.copyrith{
+    border-top: var(--couleur-border-boite) 1px solid;
+    padding: 0.1rem 3rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+@media (max-width:600px){
+    .footer_parti1{
+        flex-direction: column;
+        gap: 20px;
+        padding: 2rem;
+    }
+    .texte{
+        border-top: var(--couleur-border-boite) dotted 1px;
+        padding-top: 10px;
+        width: 100%;
+    }
+}
+
+@media (max-width:500px){
+    .logo img{
+        max-width: 50px;
+    }
+    header{
+        height: 70px;
+    }
+    .icone_menu_hamburger img{
+        width: 30px;
+    }
+    .contact-header p{
+        border: var(--couleur-border-boite) 2px solid;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .menu_hamburger{
+        inset: 70px 0 0 50%;
+    }
+    .menu_hamburger.active{
+        height: 50vh;
+    }
+    
+    .menu_hamburger .lien{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--couleur-principale-fond);
+    }
+    .menu_hamburger .lien:hover{
+        border-bottom: var(--couleur-brillant) solid 1px;
+        font-weight: 900;
+    }
+}

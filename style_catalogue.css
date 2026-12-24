@@ -1,0 +1,96 @@
+:root{
+    --couleur-principale-fond : #ede8df;
+    --couleur-noir-fond-text : #2b2b2b;
+    --couleur-border-boite : #cfc8bb;
+    --couleur-brillant : #876b41;
+    --couleur-principale-claire : #e3dccf;
+}
+
+/* premiere partie apres l'entete */
+.accueil_catalogue{
+    background-color: var(--couleur-principale-claire);
+    padding: 2rem 3rem;
+}
+.accueil_catalogue h1{
+    margin: 0;
+    font-size: 3em;
+    font-weight: 300;
+}
+
+/* partie qui regroupe tous les produits de notre catalogue */
+.catalogue{
+    padding: 3rem 3rem;
+}
+.catalogue_filtre{
+    padding-bottom: 3rem;
+}
+.catalogue_filtre button{
+    padding: 10px 20px;
+    border-radius: 20px ;
+    border: var(--couleur-border-boite) solid 2px;
+    background-color: var(--couleur-principale-claire);
+}
+.catalogue_filtre button:hover{
+    background-color: var(--couleur-noir-fond-text);
+    border: var(--couleur-noir-fond-text) solid 2px;
+    color: var(--couleur-principale-fond);
+    font-weight: 500;
+}
+
+/* partie qui affiches tous nos produits */
+.catalogue_produits{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+.nouveaux_img{
+    overflow: hidden;
+}
+.nouveaux_img img:hover{
+    transform: scale(1.2);
+}
+.nouveaux_img img{
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    transition : transform 600ms ease-in-out
+}
+
+@media (max-width:900px){
+    .catalogue_produits{
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .nouveaux_produit__bloc p{
+        font-size: 0.7em;
+        margin: 5px;
+    }
+}
+@media (max-width:500px){
+    .accueil_catalogue{
+        padding: 0.5rem 3rem;
+    }
+    .accueil_catalogue h1{
+        font-size: 1.5em;
+    }
+    .catalogue{
+        padding: 1rem 1.5rem;
+    }
+    .catalogue_filtre button{
+        font-size: 0.5em;
+    }
+    .catalogue_produits{
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        margin-bottom: 0px;
+    }
+    .nouveaux_produit__bloc p{
+        font-size: 0.5em;
+        margin: 5px;
+    }
+    .catalogue_filtre{
+        padding-bottom: 0.5rem;
+    }
+
+}
